@@ -2,7 +2,7 @@
 ## Lớp: K59KTP.K01
 ## MSSV: K235480106070
 
-# BÀI TẬP LỚN LẬP TRÌNH WEB
+# BÀI TẬP LỚN PHÁP TRIỂN ỨNG DỤNG TRÊN NỀN WEB
 
 ## BÀI TẬP SỐ 1
 ### 1. Yêu cầu bài tập
@@ -48,7 +48,6 @@ Kiểm tra sau khi tạo xong
 * Xây dựng website thứ nhất
 Tạo tệp website1/index.html
 <img width="1920" height="1080" alt="Screenshot 2026-12-03 125552" src="https://github.com/user-attachments/assets/b99bee4b-ce19-4be7-b555-b72ccc07208b" />
-
 
 
 Code:
@@ -132,7 +131,7 @@ Code:
         <b>Học phần:</b> Lập trình web
     </div>
 
-    <h2>Giới thiệu</h2>
+  /  <h2>Giới thiệu</h2>
     <p>
         Xin chào! Tôi là Trần Thị Thùy,
         sinh viên lớp K59KTP.K01.
@@ -163,7 +162,7 @@ Code:
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Không gian học tập - Trần Thị Thùy</title>
+   <title>Không gian học tập - Trần Thị Thùy</title>
 
     <style>
         body {
@@ -207,7 +206,7 @@ Code:
 <body>
 
 <header>
-    <h1>KHÔNG GIAN HỌC TẬP</h1>
+   <h1>KHÔNG GIAN HỌC TẬP</h1>
     <p>Website số 2 - Lập trình web</p>
 </header>
 
@@ -289,7 +288,7 @@ http {
 
     sendfile on;
 
-    # WEBSITE 1
+  /  # WEBSITE 1
     server {
         listen 80;
         server_name thuyf.id.vn www.thuyf.id.vn;
@@ -302,7 +301,7 @@ http {
         }
     }
 
-    # WEBSITE 2
+  /  # WEBSITE 2
     server {
         listen 80;
         server_name iot.thuyf.id.vn;
@@ -315,7 +314,7 @@ http {
         }
     }
 
-    # Chặn hostname không được khai báo
+/    # Chặn hostname không được khai báo
     server {
         listen 80 default_server;
         server_name _;
@@ -349,7 +348,7 @@ name: btl_web_tranthithuy
 
 services:
 
-  # 1. NGINX WEB SERVER
+ / # 1. NGINX WEB SERVER
   nginx:
     image: nginx:alpine
     container_name: thuy_nginx
@@ -366,7 +365,7 @@ services:
     networks:
       - web_network
 
-  # 2. NODE-RED
+ / # 2. NODE-RED
   nodered:
     image: nodered/node-red:latest
     container_name: thuy_nodered
@@ -384,7 +383,7 @@ services:
     networks:
       - web_network
 
-  # 3. MARIADB
+/  # 3. MARIADB
   mariadb:
     image: mariadb:11
     container_name: thuy_mariadb
@@ -409,7 +408,7 @@ services:
       timeout: 5s
       retries: 5
 
-  # 4. PHPMYADMIN
+ / # 4. PHPMYADMIN
   phpmyadmin:
     image: phpmyadmin:latest
     container_name: thuy_phpmyadmin
@@ -430,7 +429,7 @@ services:
     networks:
       - web_network
 
-  # 5. CLOUDFLARED
+/  # 5. CLOUDFLARED
   cloudflared:
     image: cloudflare/cloudflared:latest
     container_name: thuy_cloudflared
@@ -444,12 +443,12 @@ services:
     networks:
       - web_network
 
-# VOLUME LUU DU LIEU
+/# VOLUME LUU DU LIEU
 volumes:
   mariadb_data:
   nodered_data:
 
-# NETWORK
+/# NETWORK
 networks:
   web_network:
     driver: bridge
@@ -657,7 +656,7 @@ http {
 
     sendfile on;
 
-    # WEBSITE 1
+   / # WEBSITE 1
     server {
         listen 80;
         server_name thuyf.id.vn www.thuyf.id.vn;
@@ -670,7 +669,7 @@ http {
         }
     }
 
-    # WEBSITE 2
+   / # WEBSITE 2
     server {
         listen 80;
         server_name iot.thuyf.id.vn;
@@ -683,7 +682,7 @@ http {
         }
     }
 
-    # WEBSITE CUA HANG HOA
+   / # WEBSITE CUA HANG HOA
     server {
         listen 80;
         server_name banhang.thuyf.id.vn;
@@ -703,7 +702,7 @@ http {
             proxy_set_header X-Forwarded-Proto $scheme;
         }
 
-        # GIAO DIEN WEBSITE
+       / # GIAO DIEN WEBSITE
         location / {
             try_files $uri $uri/ =404;
         }
