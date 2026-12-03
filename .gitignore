@@ -1,0 +1,24 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Cloudflare credentials
+cloudflared/*.json
+cloudflared/*.pem
+
+# Docker data
+data/
+volumes/
+
+# Node.js dependencies
+node_modules/
+
+# Logs
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db
+

@@ -1,0 +1,109 @@
+
+name: btl_web_tranthithuy
+
+services:
+
+  # 1. NGINX WEB SERVER
+  nginx:
+    image: nginx:alpine
+    container_name: thuy_nginx
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8081:80"
+
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./website1:/usr/share/nginx/html/website1:ro
+      - ./website2:/usr/share/nginx/html/website2:ro
+
+    networks:
+      - web_network
+
+  # 2. NODE-RED
+  nodered:
+    image: nodered/node-red:latest
+    container_name: thuy_nodered
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:1881:1880"
+
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
+
+    volumes:
+      - nodered_data:/data
+
+    networks:
+      - web_network
+
+  # 3. MARIADB
+  mariadb:
+    image: mariadb:11
+    container_name: thuy_mariadb
+    restart: unless-stopped
+
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: thuy_database
+      MARIADB_USER: thuy_user
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+    networks:
+      - web_network
+
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # 4. PHPMYADMIN
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: thuy_phpmyadmin
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8080:80"
+
+    environment:
+      PMA_HOST: mariadb
+      PMA_PORT: 3306
+      UPLOAD_LIMIT: 64M
+
+    depends_on:
+      mariadb:
+        condition: service_healthy
+
+    networks:
+      - web_network
+
+  # 5. CLOUDFLARED
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: thuy_cloudflared
+    restart: unless-stopped
+
+    command: tunnel --no-autoupdate run --token ${TUNNEL_TOKEN}
+
+    depends_on:
+      - nginx
+
+    networks:
+      - web_network
+
+# VOLUME LUU DU LIEU
+volumes:
+  mariadb_data:
+  nodered_data:
+
+# NETWORK
+networks:
+  web_network:
+    driver: bridge
