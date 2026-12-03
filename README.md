@@ -537,6 +537,303 @@ Website 2:
 
 
 Đường link: https://iot.thuyf.id.vn/
+### 4. Tổng kết
+#### Kết quả đạt được
+
+Qua quá trình thực hiện bài tập, em đã tìm hiểu và xây dựng được môi trường máy chủ Linux sử dụng WSL trên hệ điều hành Windows. Đồng thời, em đã cài đặt và sử dụng Docker, Docker Compose để tổ chức, quản lý các dịch vụ trong hệ thống.
+
+Cụ thể, các nội dung đã được triển khai bao gồm:
+
+- Thiết lập môi trường Linux Ubuntu trên WSL.
+
+- Cài đặt và kiểm tra Docker cùng Docker Compose.
+
+- Xây dựng cấu trúc dự án có tên BTL_Web_TranThiThuy theo yêu cầu của đề bài.
+
+- Sử dụng Docker Compose để tổ chức năm dịch vụ gồm Nginx, Node-RED, MariaDB, phpMyAdmin và Cloudflare Tunnel.
+
+- Cấu hình Nginx Virtual Host để vận hành hai website độc lập trên cùng một máy chủ.
+
+- Triển khai website Dòng Chảy Lịch Sử và website Hotel T.T với hai tên miền phụ khác nhau.
+
+- Tích hợp Cloudflare Tunnel nhằm đưa các website lên Internet và hỗ trợ truy cập thông qua HTTPS.
+
+- Hiển thị đầy đủ thông tin cá nhân của sinh viên trên cả hai website.
+- 
+#### Các lỗi kỹ thuật gặp phải và phương pháp khắc phục
+
+#### Lỗi container Cloudflared liên tục khởi động lại
+
+- Trong quá trình triển khai, container Cloudflared xuất hiện trạng thái 	Restarting, khiến hệ thống không thể kết nối ổn định với Cloudflare Tunnel.
+
+- Nguyên nhân có thể do thông tin xác thực Tunnel, cấu hình kết nối hoặc lỗi mạng.
+
+- Phương pháp xử lý là kiểm tra nhật ký bằng lệnh docker compose logs, xác minh Tunnel Token và kiểm tra khả năng kết nối giữa Cloudflared với Nginx.
+
+Lỗi Nginx không trả về phản hồi HTTP
+
+- Khi kiểm tra bằng lệnh curl -I http://localhost:8081, hệ thống xuất hiện thông báo Empty reply from server.
+
+- Nguyên nhân cụ thể cần được xác định bằng cách kiểm tra nhật ký Nginx, ánh xạ cổng Docker và cấu hình máy chủ ảo.
+
+- Phương pháp xử lý là sử dụng nginx -t để kiểm tra cú pháp, nginx -T để kiểm tra cấu hình thực tế và curl -v để phân tích quá trình kết nối HTTP.
+
+Khó khăn trong cấu hình định tuyến đa tên miền
+
+- Trong quá trình triển khai nhiều website trên cùng một máy chủ, việc phân biệt yêu cầu theo từng tên miền đòi hỏi cấu hình Virtual Host chính xác.
+
+- Phương pháp xử lý là khai báo các khối server riêng biệt trong Nginx, sử dụng server_name để xác định tên miền và root để chỉ định thư mục website tương ứng.
+
+#### Bài học kinh nghiệm
+
+Qua bài tập, em hiểu rõ hơn về cách xây dựng môi trường máy chủ Linux bằng WSL, cách quản lý các dịch vụ độc lập thông qua Docker và Docker Compose.
+
+Bên cạnh đó, em nắm được nguyên lý hoạt động của Web Server Nginx, phương pháp cấu hình Virtual Host để triển khai nhiều website trên cùng một máy chủ và vai trò của Cloudflare Tunnel trong việc công khai dịch vụ lên Internet mà không cần mở cổng trực tiếp trên router.
+
+Đặc biệt, em nhận thấy việc kiểm tra nhật ký container, quản lý volume và sao lưu cấu hình trước khi chỉnh sửa là những yếu tố quan trọng để bảo đảm tính ổn định và an toàn của hệ thống.
+
+#### Hướng phát triển
+
+Trong thời gian tới, hệ thống có thể tiếp tục được mở rộng bằng cách triển khai thêm các tên miền phụ, tích hợp các dịch vụ Backend API, kết nối cơ sở dữ liệu với các website và xây dựng hệ thống giám sát trạng thái container nhằm nâng cao hiệu quả quản lý máy chủ.
 
 ## Bài tập số 2
-1. Yêu cầu bài tập
+### 1. Bài làm
+* Kiểm tra lại hạ tầng bài tập 1
+Kiểm tra các container:
+<img width="1920" height="1080" alt="Screenshot 2026-12-03 164353" src="https://github.com/user-attachments/assets/e26ab94b-1009-4277-b5a4-75079135a782" />
+
+
+* Tạo Backend API bằng Node-RED
+Mở Node-RED
+Cấu hình node HTTP In
+<img width="1920" height="1080" alt="Screenshot 2026-12-03 165909" src="https://github.com/user-attachments/assets/0090cd4e-ab18-4fee-8468-85144796613e" />
+
+
+Cấu hình node Function
+<img width="1920" height="1080" alt="Screenshot 2026-12-03 165950" src="https://github.com/user-attachments/assets/71032bbb-2fde-46e9-8904-e5bf8816a603" />
+
+
+Cấu hình HTTP Response
+<img width="1920" height="1080" alt="Screenshot 2026-12-03 170013" src="https://github.com/user-attachments/assets/d88412b3-5cac-4c38-a15e-c9234091bd37" />
+
+
+Deploy Flow
+<img width="1920" height="1080" alt="Screenshot 2026-12-03 170130" src="https://github.com/user-attachments/assets/d5c412a0-ba92-48e2-af15-2a8b9bba403f" />
+
+
+
+
+* Kiểm tra API bằng trình duyệt
+<img width="1920" height="1080" alt="Screenshot 2026-12-03 170302" src="https://github.com/user-attachments/assets/0d996d17-817a-4f65-9d65-8fa3f9f69cb3" />
+
+
+* Cấu hình Nginx Reverse Proxy cho API
++ Đây là bước kết nối Frontend với Backend.
++ Chúng ta sẽ sử dụng tên miền mới: banhang.thuyf.id.vn
+Mục tiêu:
++ Khi người dùng truy cập website, Nginx phục vụ giao diện cửa hàng hoa.
++ Khi JavaScript gọi /api/hoa, Nginx chuyển tiếp yêu cầu sang Node-RED.
++ Trình duyệt nhận JSON thông qua cùng một hostname HTTPS.
+
+* Tạo thư mục cửa hàng hoa
+<img width="1920" height="1080" alt="Screenshot 2026-12-03 170611" src="https://github.com/user-attachments/assets/8cce3bd8-989d-47e8-be42-665ebb8e7acb" />
+
+* Thêm thư mục banhang vào Docker Compose
+Bổ sung thêm vào NGINX dòng
+- ./banhang:/usr/share/nginx/html/banhang:ro vào NGINX
+<img width="1920" height="1080" alt="Screenshot 2026-12-03 170852" src="https://github.com/user-attachments/assets/6a01b100-469f-4c5e-a4ac-d11dec758b5c" />
+
+* Sửa cấu hình nginx.conf
+<img width="1920" height="1080" alt="Screenshot 2026-12-03 171307" src="https://github.com/user-attachments/assets/4c42402b-90a8-4cc8-931d-0a29b2c3c7d5" />
+
+Code:
+events {
+    worker_connections 1024;
+}
+
+http {
+    include /etc/nginx/mime.types;
+    default_type application/octet-stream;
+
+    sendfile on;
+
+    # WEBSITE 1
+    server {
+        listen 80;
+        server_name thuyf.id.vn www.thuyf.id.vn;
+
+        root /usr/share/nginx/html/website1;
+        index index.html;
+
+        location / {
+            try_files $uri $uri/ =404;
+        }
+    }
+
+    # WEBSITE 2
+    server {
+        listen 80;
+        server_name iot.thuyf.id.vn;
+
+        root /usr/share/nginx/html/website2;
+        index index.html;
+
+        location / {
+            try_files $uri $uri/ =404;
+        }
+    }
+
+    # WEBSITE CUA HANG HOA
+    server {
+        listen 80;
+        server_name banhang.thuyf.id.vn;
+
+        root /usr/share/nginx/html/banhang;
+        index index.html;
+
+        # API NODE-RED
+        location /api/ {
+            proxy_pass http://nodered:1881;
+
+            proxy_http_version 1.1;
+
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+        }
+
+        # GIAO DIEN WEBSITE
+        location / {
+            try_files $uri $uri/ =404;
+        }
+    }
+
+    server {
+        listen 80 default_server;
+        server_name _;
+        return 444;
+    }
+}
+* Khởi động lại Nginx
+<img width="1920" height="1080" alt="Screenshot 2026-12-03 171509" src="https://github.com/user-attachments/assets/c15badf7-0f51-4b5c-9e62-3aba16a53b68" />
+<img width="1920" height="1080" alt="Screenshot 2026-12-03 171551" src="https://github.com/user-attachments/assets/abefaa55-e95e-46ad-833a-79d9d9ab0002" />
+
+
+* Thiết kế giao diện cửa hàng bán hoa
+- Tạo file html
+<img width="1920" height="1080" alt="Screenshot 2026-12-03 171817" src="https://github.com/user-attachments/assets/94c3e876-581f-4dc4-8f6d-0f17d880772d" />
+
+* Giải thích JavaScript Fetch API
+Ý nghĩa:
+fetch(): Gửi yêu cầu HTTP đến Backend.
+/api/hoa: Địa chỉ Endpoint.
+response.json(): Chuyển phản hồi JSON thành đối tượng JavaScript.
+data.dssv: Lấy danh sách dữ liệu.
+data.tongTien: Lấy tổng tiền.
+data.soLuong: Lấy số lượng bản ghi.
+Vì website và API cùng hostname banhang.thuyf.id.vn, trình duyệt không gặp vấn đề CORS giữa hai domain và không bị Mixed Content khi truy cập bằng HTTPS.
+
+<img width="1920" height="1080" alt="Screenshot 2026-12-03 172120" src="https://github.com/user-attachments/assets/cb0a5dc4-c2b5-45e2-a0f7-958da27e797c" />
+<img width="1920" height="1080" alt="Screenshot 2026-12-03 172917" src="https://github.com/user-attachments/assets/1dd42313-e123-4d8e-9999-ec828106b0cb" />
+
+* Chạy trang web bán hoa
+Link: https://banhang.thuyf.id.vn/
+<img width="1920" height="1080" alt="Screenshot 2026-12-03 173021" src="https://github.com/user-attachments/assets/687b796d-d368-4626-973e-85015475250f" />
+<img width="1920" height="1080" alt="Screenshot 2026-12-03 173048" src="https://github.com/user-attachments/assets/3511e51e-9e18-42e4-8b7a-d7a02d85219c" />
+
+
+### 2.3 Tổng kết và bài học kinh nghiệm
+
+#### Kết quả đạt được
+
+Qua quá trình thực hiện bài tập, em đã tìm hiểu và triển khai các thành phần cơ bản của một hệ thống cung cấp dịch vụ API trên nền tảng hạ tầng Docker đã xây dựng ở bài tập 1.
+
+Các nội dung thực hiện bao gồm:
+
+   Xây dựng Backend API bằng Node-RED thông qua các node HTTP In, Function và HTTP Response.
+  
+   Thiết kế thuật toán xử lý dữ liệu bằng JavaScript, thực hiện lấy danh sách sản phẩm hoa, lọc sản phẩm theo giá và tính toán giá trị hàng tồn kho.
+  
+   Cấu hình Nginx Reverse Proxy nhằm định tuyến các yêu cầu API từ phía Client đến dịch vụ Node-RED.
+  
+   Xây dựng giao diện website cửa hàng hoa tươi Flower Shop bằng HTML, CSS và JavaScript với tông màu chủ đạo hồng và xanh dương.
+  
+   Sử dụng Fetch API để gửi yêu cầu HTTP, tiếp nhận dữ liệu JSON từ Backend và hiển thị danh sách sản phẩm lên giao diện.
+  
+   Tìm hiểu cách tích hợp dịch vụ API với tên miền và hệ thống HTTPS thông qua Cloudflare Tunnel.
+   
+#### Những lỗi kỹ thuật gặp phải và phương pháp khắc phục
+
+#### Lỗi Cloudflare Tunnel không hoạt động
+  
+Hiện tượng: Container thuy_cloudflared liên tục khởi động lại, trạng thái hiển thị Restarting (1), khiến người dùng không thể truy cập website thông qua tên miền đã đăng ký.
+
+Nguyên nhân: Có thể xuất phát từ cấu hình Tunnel, thông tin xác thực, kết nối mạng hoặc khả năng kết nối đến dịch vụ Nginx.
+
+#### Phương pháp kiểm tra và khắc phục:
+  
+Sử dụng lệnh docker compose logs --tail=100 cloudflared để kiểm tra nhật ký hoạt động.
+
+   Kiểm tra thông tin cấu hình Cloudflare Tunnel và token xác thực.
+   
+   Kiểm tra kết nối mạng Docker giữa Cloudflared và Nginx.
+   
+   Khởi động lại dịch vụ sau khi xác định và điều chỉnh nguyên nhân lỗi.
+   
+#### Lỗi Nginx không trả về phản hồi HTTP
+  
+Hiện tượng: Khi thực hiện lệnh curl -I http://localhost:8081, hệ thống xuất hiện thông báo Empty reply from server.
+
+Nguyên nhân: Nginx chưa trả về phản hồi HTTP hợp lệ. Nguyên nhân cụ thể cần được xác định thông qua nhật ký container, cấu hình cổng và quá trình xử lý yêu cầu.
+
+#### Phương pháp kiểm tra và khắc phục:
+
+   Sử dụng docker compose ps -a để kiểm tra trạng thái container.
+   
+   Sử dụng docker compose exec nginx nginx -t để kiểm tra cú pháp cấu hình.
+   
+   Sử dụng docker compose logs --tail=100 nginx để xác định lỗi trong quá trình hoạt động.
+   
+   Kiểm tra cấu hình ánh xạ cổng giữa máy chủ và container Nginx.
+   
+   Kiểm tra cấu hình Reverse Proxy và khả năng kết nối đến Node-RED.
+   
+#### Khó khăn trong quá trình tích hợp Frontend và Backend
+
+Hiện tượng: Giao diện website có thể không hiển thị dữ liệu nếu yêu cầu Fetch API không nhận được phản hồi từ Backend.
+
+Nguyên nhân: Có thể do sai đường dẫn API, Backend chưa hoạt động hoặc Nginx chưa định tuyến chính xác.
+
+#### Phương pháp khắc phục:
+  
+Kiểm tra API trực tiếp trên Node-RED.
+
+Kiểm tra đường dẫn /api/hoa trong cấu hình Nginx.
+
+Sử dụng công cụ Developer Tools của trình duyệt để theo dõi yêu cầu trong tab Network và lỗi trong Console.
+
+Kiểm tra cấu trúc JSON trả về để bảo đảm JavaScript xử lý đúng dữ liệu.
+
+#### Bài học kinh nghiệm
+
+Qua quá trình thực hiện bài tập, em rút ra một số bài học kinh nghiệm:
+
+   Hiểu rõ hơn về nguyên lý hoạt động của kiến trúc Client – Server và quy trình trao đổi dữ liệu giữa Frontend và Backend thông qua RESTful API.
+  
+   Nắm được cách xây dựng API bằng Node-RED và sử dụng JavaScript để thiết kế thuật toán xử lý dữ liệu.
+  
+   Hiểu được vai trò của Nginx Reverse Proxy trong việc định tuyến yêu cầu và kết nối các dịch vụ trong hệ thống.
+  
+   Biết cách sử dụng Fetch API để giao tiếp với Backend và hiển thị dữ liệu JSON lên giao diện website.
+  
+   Nâng cao kỹ năng quản lý container, kiểm tra nhật ký hệ thống và xử lý các lỗi phát sinh trong môi trường Docker.
+  
+   Nhận thức được tầm quan trọng của việc kiểm tra từng thành phần độc lập trước khi tích hợp toàn bộ hệ thống.
+  
+  #### Hướng phát triển
+
+   Trong thời gian tới, hệ thống cửa hàng hoa có thể được mở rộng bằng cách bổ sung chức năng tìm kiếm sản phẩm, quản lý giỏ hàng, đặt hàng trực tuyến, quản lý đơn hàng và kết nối cơ sở dữ liệu MariaDB để lưu trữ thông tin sản phẩm và khách hàng lâu dài.
+  
+   Ngoài ra, có thể phát triển thêm các API phục vụ quản lý sản phẩm, cập nhật số lượng tồn kho và thống kê doanh thu nhằm nâng cao tính hoàn thiện của hệ thống.
+   
