@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hoa Xinh Store - Cửa hàng hoa</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff7fb;
+            color: #35445b;
+        }
+
+        header {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #e879a5;
+        }
+
+        nav a {
+            text-decoration: none;
+            margin-left: 22px;
+            color: #527eaa;
+            font-weight: bold;
+        }
+
+        .banner {
+            background: linear-gradient(120deg, #ffd9e8, #d9eaff);
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .banner h1 {
+            font-size: 38px;
+            color: #bd5485;
+        }
+
+        .banner p {
+            font-size: 17px;
+            color: #527eaa;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #d86d9b;
+            text-align: center;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+            margin-top: 30px;
+        }
+
+        .product {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 15px #00000010;
+        }
+
+        .flower {
+            font-size: 65px;
+        }
+
+        .product h3 {
+            color: #527eaa;
+        }
+
+        .price {
+            color: #df6798;
+            font-weight: bold;
+        }
+
+        .api-box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 45px;
+            box-shadow: 0 4px 15px #00000010;
+        }
+
+        button {
+            background: #e879a5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 22px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #c95d89;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat {
+            background: #e5f1ff;
+            padding: 20px;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        .stat strong {
+            color: #467db7;
+            font-size: 25px;
+        }
+
+        .result {
+            margin-top: 20px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        th {
+            background: #fce3ed;
+            color: #a94f79;
+        }
+
+        footer {
+            margin-top: 50px;
+            background: #527eaa;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            line-height: 1.8;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 8px;
+            }
+
+            .banner h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌸 HOA XINH STORE</div>
+
+    <nav>
+        <a href="#">Trang chủ</a>
+        <a href="#sanpham">Sản phẩm</a>
+        <a href="#thongke">Thống kê API</a>
+    </nav>
+</header>
+
+<section class="banner">
+    <h1>Trao yêu thương - Gửi sắc hoa</h1>
+    <p>
+        Hoa tươi mỗi ngày, lưu giữ những khoảnh khắc đẹp.
+    </p>
+</section>
+
+<div class="container">
+
+    <section id="sanpham">
+        <h2>🌷 SẢN PHẨM NỔI BẬT</h2>
+
+        <div class="products">
+
+            <div class="product">
+                <div class="flower">🌹</div>
+                <h3>Hoa hồng đỏ</h3>
+                <p>Tượng trưng cho tình yêu.</p>
+                <p class="price">250.000 VNĐ</p>
+            </div>
+
+            <div class="product">
+                <div class="flower">🌻</div>
+                <h3>Hoa hướng dương</h3>
+                <p>Mang đến niềm vui.</p>
+                <p class="price">180.000 VNĐ</p>
+            </div>
+
+            <div class="product">
+                <div class="flower">🌷</div>
+                <h3>Hoa tulip</h3>
+                <p>Thanh lịch và tinh tế.</p>
+                <p class="price">320.000 VNĐ</p>
+            </div>
+
+            <div class="product">
+                <div class="flower">💐</div>
+                <h3>Hoa bó nghệ thuật</h3>
+                <p>Món quà ý nghĩa.</p>
+                <p class="price">450.000 VNĐ</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="thongke" class="api-box">
+
+        <h2>📊 DỮ LIỆU TỪ RESTful API</h2>
+
+        <p>
+            Dữ liệu được lấy trực tiếp từ Backend Node-RED
+            thông qua JavaScript Fetch API.
+        </p>
+
+        <button onclick="taiDuLieu()">
+            Tải dữ liệu API
+        </button>
+
+        <div id="trangthai">Chưa tải dữ liệu.</div>
+
+        <div class="stats">
+
+            <div class="stat">
+                <p>Số lượng bản ghi</p>
+                <strong id="soluong">0</strong>
+            </div>
+
+            <div class="stat">
+                <p>Tổng số tiền</p>
+                <strong id="tongtien">0</strong>
+            </div>
+
+        </div>
+
+        <div class="result">
+
+            <h3>Danh sách dữ liệu</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Họ tên</th>
+                        <th>Số tiền</th>
+                    </tr>
+                </thead>
+
+                <tbody id="dulieu">
+                    <tr>
+                        <td colspan="3">
+                            Chưa có dữ liệu
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+<footer>
+    <h3>🌸 HOA XINH STORE 🌸</h3>
+
+    <p>Họ và tên: Trần Thị Thùy</p>
+    <p>MSSV: K235480106070</p>
+    <p>Lớp: K59KTP.K01</p>
+    <p>Học phần: Lập trình web</p>
+
+    © 2026 - Bài tập lớn Lập trình web
+</footer>
+
+<script>
+
+async function taiDuLieu() {
+
+    const trangthai =
+        document.getElementById("trangthai");
+
+    trangthai.innerText = "Đang tải dữ liệu...";
+
+    try {
+
+        // Gọi API qua cùng hostname
+        const response = await fetch("/api/hoa");
+
+        if (!response.ok) {
+            throw new Error("Lỗi HTTP: " + response.status);
+        }
+
+        const data = await response.json();
+
+        if (data.ok !== 1) {
+            throw new Error("API trả về dữ liệu không hợp lệ");
+        }
+
+        // Hiển thị số lượng
+        document.getElementById("soluong")
+            .innerText = data.soLuong;
+
+        // Hiển thị tổng tiền
+        document.getElementById("tongtien")
+            .innerText =
+            data.tongTien.toLocaleString("vi-VN");
+
+        // Hiển thị danh sách
+        const tbody = document.getElementById("dulieu");
+
+        tbody.innerHTML = "";
+
+        data.dssv.forEach((item, index) => {
+
+            const tr = document.createElement("tr");
+
+            const tdSTT = document.createElement("td");
+            tdSTT.textContent = index + 1;
+
+            const tdName = document.createElement("td");
+            tdName.textContent = item.name;
+
+            const tdMoney = document.createElement("td");
+            tdMoney.textContent =
+                item.money.toLocaleString("vi-VN");
+
+            tr.append(tdSTT, tdName, tdMoney);
+
+            tbody.appendChild(tr);
+        });
+
+        trangthai.innerText =
+            "Kết nối API thành công!";
+
+    } catch (error) {
+
+        trangthai.innerText =
+            "Không thể tải dữ liệu: " + error.message;
+
+        console.error(error);
+    }
+}
+
+// Tự động tải dữ liệu khi mở website
+document.addEventListener("DOMContentLoaded", taiDuLieu);
+
+</script>
+
+</body>
+</html>

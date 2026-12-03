@@ -16,6 +16,7 @@ services:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
       - ./website1:/usr/share/nginx/html/website1:ro
       - ./website2:/usr/share/nginx/html/website2:ro
+      - ./banhang:/usr/share/nginx/html/banhang:ro
 
     networks:
       - web_network
